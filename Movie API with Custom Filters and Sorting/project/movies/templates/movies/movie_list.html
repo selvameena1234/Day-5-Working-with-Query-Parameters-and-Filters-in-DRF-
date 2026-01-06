@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movies</title>
+    <link rel="stylesheet" href="{% static 'movies/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Movie List</h2>
+
+    <form method="get">
+        Genre:
+        <select name="genre">
+            <option value="">All</option>
+            <option value="Action">Action</option>
+            <option value="Drama">Drama</option>
+            <option value="Comedy">Comedy</option>
+        </select>
+
+        Year:
+        <input type="number" name="year">
+
+        Sort:
+        <select name="order">
+            <option value="">Default</option>
+            <option value="rating">Rating ↑</option>
+            <option value="-rating">Rating ↓</option>
+            <option value="release_year">Year ↑</option>
+            <option value="-release_year">Year ↓</option>
+        </select>
+
+        <button type="submit">Apply</button>
+    </form>
+
+    <hr>
+
+    {% for movie in movies %}
+        <div class="movie">
+            <strong>{{ movie.title }}</strong><br>
+            {{ movie.genre }} | {{ movie.release_year }} | ⭐ {{ movie.rating }}
+        </div>
+    {% empty %}
+        <p>No movies found</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>

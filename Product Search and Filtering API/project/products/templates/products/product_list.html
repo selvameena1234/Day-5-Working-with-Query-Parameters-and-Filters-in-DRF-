@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <link rel="stylesheet" href="{% static 'products/style.css' %}">
+</head>
+<body>
+
+<h1>Product List</h1>
+
+<form method="get">
+    <input type="text" name="search" placeholder="Search product">
+    <input type="text" name="category" placeholder="Category">
+    <input type="number" name="min_price" placeholder="Min Price">
+    <input type="number" name="max_price" placeholder="Max Price">
+    <button type="submit">Search</button>
+</form>
+
+<hr>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.category }}</td>
+        <td>{{ product.price }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No Products Found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

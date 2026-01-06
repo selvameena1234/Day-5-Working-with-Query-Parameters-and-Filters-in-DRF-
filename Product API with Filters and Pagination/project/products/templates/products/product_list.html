@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <link rel="stylesheet" href="{% static 'products/style.css' %}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Product List</h2>
+
+    <form method="get">
+        Category:
+        <select name="category">
+            <option value="">All</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Grocery">Grocery</option>
+        </select>
+
+        Sort:
+        <select name="order">
+            <option value="">Default</option>
+            <option value="price">Price ↑</option>
+            <option value="-price">Price ↓</option>
+            <option value="stock">Stock ↑</option>
+            <option value="-stock">Stock ↓</option>
+        </select>
+
+        <button type="submit">Apply</button>
+    </form>
+
+    <hr>
+
+    {% for product in products %}
+        <div class="product">
+            <strong>{{ product.name }}</strong><br>
+            {{ product.category }} |
+            ₹{{ product.price }} |
+            Stock: {{ product.stock }}
+        </div>
+    {% empty %}
+        <p>No products found</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>
